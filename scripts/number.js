@@ -30,7 +30,7 @@ function purchasePlus() {
 
 function purchaseMult() {
   let multPrice = new Decimal(500).mul(
-    game.numbers.numberTab.mult.add(1).pow(1.3),
+    game.numbers.numberTab.mult.add(1).pow(2),
   );
   if (game.numbers.number.gte(multPrice)) {
     game.numbers.numberTab.mult = game.numbers.numberTab.mult.add(1);
