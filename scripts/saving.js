@@ -16,7 +16,7 @@ const defaultGame = {
     slotName: "autosave",
   },
   style: "light",
-  screen: 1,
+  screen: 0,
   styleChanged: false,
   timeSaved: new Decimal(0),
 };

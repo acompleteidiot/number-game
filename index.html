@@ -41,7 +41,7 @@
         >
           +1 click/s to incrementing. (<span id="autoclickAmount">0</span>, cost
           <span id="autoclickCost">10 k</span>.)
-        </button>
+        </button> <br/> <br/>
       </screen>
       <screen id="settings">
         <h1>settings.</h1>
@@ -55,8 +55,15 @@
           <button onclick="resetButton()">reset.</button>
         </div>
       </screen>
+      <screen id="pumber">
+        <p>your pumber is <span id="pumberAmount" class="importantText">0</span>.</p>
+      </screen>
     </div>
-    <button id="settingsButton" onclick="settingsButton()">settings.</button>
+    <div id="tabSelect">
+      <button onclick="switchScreen(1)">settings.</button>
+      <button onclick="switchScreen(0)">number.</button>
+      <button onclick="switchScreen(2)">pumber.</button>
+    </div>
   </body>
   <script src="scripts/break_eternity.js"></script>
   <script src="scripts/eternal_notations.js"></script>

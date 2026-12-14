@@ -40,7 +40,7 @@ function purchaseMult() {
 
 function purchaseAutoclick() {
   let autoclickPrice = new Decimal("1e4").add(
-    new Decimal("1e3").mul(game.numbers.numberTab.autoclick.pow(1.4)),
+    new Decimal("1e3").mul(game.numbers.numberTab.autoclick.pow(3)),
   );
   if (game.numbers.number.gte(autoclickPrice)) {
     game.numbers.numberTab.autoclick = game.numbers.numberTab.autoclick.add(1);
@@ -83,7 +83,7 @@ function numberVisual() {
     );
     document.getElementById("autoclickCost").textContent = formatNumber(
       new Decimal("1e4").add(
-        new Decimal("1e3").mul(game.numbers.numberTab.autoclick.pow(1.4)),
+        new Decimal("1e3").mul(game.numbers.numberTab.autoclick.pow(3)),
       ),
     );
   }

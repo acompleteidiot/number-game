@@ -29,17 +29,6 @@ function switchScreen(screen, changeGame = true) {
   if (changeGame) game.screen = screen;
 }
 
-function settingsButton() {
-  let screensDivs = document
-    .getElementById("screens")
-    .getElementsByTagName("screen");
-  if (screensDivs[1].style.display == "block") {
-    switchScreen(game.screen);
-  } else {
-    switchScreen(1, false);
-  }
-}
-
 switchScreen(0);
 
 const styles = ["light", "dark"];
