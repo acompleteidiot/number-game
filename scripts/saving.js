@@ -129,7 +129,7 @@ function loadFromString(string) {
 
 function exportToString() {
   stringExport = btoa(JSON.stringify(game))
-  alert("copy your save. keep it somewhere safe.\n" + stringExport)
+  prompt("copy your save. keep it somewhere safe.", stringExport)
 }
 
 setInterval(save, 30 * 1000);
