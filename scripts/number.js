@@ -35,7 +35,7 @@ function purchaseNumUpg(upgrade, returnPrice = false) {
     }
   } else if (upgrade == 2) {
     let multPrice = new Decimal(500).mul(
-      game.numbers.numberTab.mult.add(1).pow(2),
+      new Decimal(1.2).pow(game.numbers.numberTab.mult.mul(0.9)),
     );
     if (returnPrice) {
       return multPrice;
