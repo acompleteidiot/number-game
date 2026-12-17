@@ -17,7 +17,7 @@ function updateVisual() {
 
   document.getElementById("currentStyle").textContent = game.style;
 
-  if (game.numbers.numberTab.autoclick.gte(10)) {
+  if (game.numbers.numberTab.autoclick.gte(5)) {
     document.getElementById("derivativeButton").style.display = "inline-block";
   }
 }
