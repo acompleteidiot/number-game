@@ -16,6 +16,10 @@ function updateVisual() {
   }
 
   document.getElementById("currentStyle").textContent = game.style;
+
+  if (game.numbers.numberTab.autoclick.gte(10)) {
+    document.getElementById("derivativeButton").style.display = "inline-block";
+  }
 }
 
 function switchScreen(screen, changeGame = true) {

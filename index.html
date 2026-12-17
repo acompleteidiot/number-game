@@ -18,51 +18,88 @@
         <div id="numberbar">
           <p>
             your number is <span class="importantText" id="number">0</span>.
+            <span id="idleNumber" class="startHidden">you are gaining <span class="importantText" id="numberPerSec">0</span> number/s.</span>
           </p>
         </div>
         <button onclick="incrementButton()">
-          increment. (+<span id="incrementAmount">1</span>)
+          increment. (+<span id="incrementAmount">1</span>.)
         </button>
         <br /><br />
-        <button onclick="purchasePlus()">
-          +1 to incrementing. (<span id="plusAmount">0</span>, cost
-          <span id="plusCost">50</span>.)
+        <button onclick="purchaseNumUpg(1)">
+          +<span id="plusGiveAmount">1</span> to incrementing. (<span
+            id="plusAmount"
+            >0</span
+          >, cost <span id="plusCost">50</span>.)
         </button>
         <br /><br />
-        <button onclick="purchaseMult()" class="startHidden" id="multButton">
+        <button onclick="purchaseNumUpg(2)" class="startHidden" id="multButton">
           +*1 to incrementing. (<span id="multAmount">0</span>, cost
           <span id="multCost">500</span>.)
         </button>
         <br />
         <button
-          onclick="purchaseAutoclick()"
+          onclick="purchaseNumUpg(3)"
           class="startHidden"
           id="autoclickButton"
         >
           +1 click/s to incrementing. (<span id="autoclickAmount">0</span>, cost
           <span id="autoclickCost">10 k</span>.)
-        </button> <br/> <br/>
+        </button>
+        <br />
+        <br />
       </screen>
       <screen id="settings">
         <h1>settings.</h1>
         <h2>general.</h2>
         <button id="styleButton" onclick="changeStyle()">
-          style: <span id="currentStyle">light</span>.
+          style: <span id="currentStyle">light</span>
         </button>
         <h2>saving.</h2>
         <div>
           <button onclick="save()">save.</button>
-          <button onclick="resetButton()">reset.</button>
+          <button onclick="resetButton()">reset.</button> <br />
+          <button onclick="loadFromString('prompt')">load from string.</button>
+          <button onclick="exportToString()">export to string.</button>
+        </div>
+        <h2>stats.</h2>
+        <div>
+          <p>playtime -</p>
         </div>
       </screen>
-      <screen id="pumber">
-        <p>your pumber is <span id="pumberAmount" class="importantText">0</span>.</p>
+      <screen id="derivative">
+        <p>
+          your derivative is
+          <span id="derivativeAmount" class="importantText">0</span>. (next at
+          <span id="nextDerivative" class="importantText">1e6</span>
+          number.)<br />
+          your derivative power is
+          <span id="derivativePowerAmount" class="importantText">0</span>.
+        </p>
+        <p>one time upgrades.</p>
+        <button onclick="buyDerivUpg(1)">
+          plult.<br />makes plus (the first upgrade)<br />give 2 instead of
+          1.<br /><span id="plultPrice">100 derivative power.</span>
+        </button>
+        <button onclick="buyDerivUpg(2)">
+          cookies.<br />autoclickers work faster for<br />every autoclicker.
+          (*autoclickers^1.2)<br />UNFINISHED
+        </button>
+        <button onclick="buyDerivUpg(3)">
+          wireless.<br />your clicks now give a fifth<br />of how much
+          autoclickers give.<br />UNFINISHED
+        </button>
       </screen>
     </div>
     <div id="tabSelect">
       <button onclick="switchScreen(1)">settings.</button>
       <button onclick="switchScreen(0)">number.</button>
-      <button onclick="switchScreen(2)">pumber.</button>
+      <button
+        onclick="switchScreen(2)"
+        class="startHidden"
+        id="derivativeButton"
+      >
+        derivative.
+      </button>
     </div>
   </body>
   <script src="scripts/break_eternity.js"></script>
@@ -72,5 +109,6 @@
   <script src="scripts/galaxy.js"></script>
   <script src="scripts/script.js"></script>
   <script src="scripts/number.js"></script>
+  <script src="scripts/derivative.js"></script>
   <script src="scripts/update.js"></script>
 </html>

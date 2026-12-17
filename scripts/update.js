@@ -3,6 +3,8 @@ function bigUpdate() {
     numberVisual()
     updateVisual()
     numberResource(timeScale)
+    derivativeVisual()
+    derivativeResource(timeScale)
 }
 
 setInterval(bigUpdate, game.numbers.settings.updateInterval);

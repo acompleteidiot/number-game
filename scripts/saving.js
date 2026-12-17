@@ -10,11 +10,23 @@ const defaultGame = {
       autoclick: new Decimal(0),
     },
     number: new Decimal(0),
+    derivativeTab: {
+      derivativePower: new Decimal(0),
+      derivative: new Decimal(0)
+    },
   },
   galaxy: {
     slot: 0,
     slotName: "autosave",
   },
+  upgrades: {
+    derivative: {
+      plult: false,
+      cookies: false,
+      wireless: false,
+    },
+  },
+  playtime: 0,
   style: "light",
   screen: 0,
   styleChanged: false,
@@ -60,8 +72,6 @@ function dictToDecimal(dict) {
   }
 }
 
-
-
 function settleUpdates(dict, settleTo) {
   let keys = Object.keys(settleTo);
 
@@ -97,6 +107,9 @@ function load() {
 load();
 
 function loadFromString(string) {
+  if (string == "prompt") {
+    string = prompt("enter your save.")
+  }
   console.log(string);
   let loadgame;
   reset();
@@ -112,6 +125,11 @@ function loadFromString(string) {
   game = loadgame;
   dictToDecimal(game.numbers);
   settleUpdates(game, defaultGame);
+}
+
+function exportToString() {
+  stringExport = btoa(JSON.stringify(game))
+  alert("copy your save. keep it somewhere safe.\n" + stringExport)
 }
 
 setInterval(save, 30 * 1000);
