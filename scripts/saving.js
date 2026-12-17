@@ -110,6 +110,7 @@ function loadFromString(string) {
   if (string == "prompt") {
     string = prompt("enter your save.")
   }
+  if (!string) return
   console.log(string);
   let loadgame;
   reset();
