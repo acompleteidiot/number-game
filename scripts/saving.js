@@ -124,12 +124,14 @@ function loadFromString(string) {
   if (!loadgame) return;
   console.log(loadgame);
   game = loadgame;
+  save()
   dictToDecimal(game.numbers);
   settleUpdates(game, defaultGame);
 }
 
 function exportToString() {
   stringExport = btoa(JSON.stringify(game))
+  console.log(stringExport)
   prompt("copy your save. keep it somewhere safe.", stringExport)
 }
 
